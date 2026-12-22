@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><title>FPL27</title>
+<style>
+body{margin:0;background:#0b1020;color:#f5f6fa;font:16px system-ui}header{padding:24px;background:#121b2d;border-bottom:1px solid #34415c}h1{margin:0;color:#f0c35d}main{max-width:800px;margin:auto;padding:16px}.card{background:#172238;border:1px solid #34415c;border-radius:14px;padding:16px;margin:12px 0}button,input,select{padding:11px;border-radius:9px;border:1px solid #40506e;background:#0c1425;color:white;margin:4px}button{background:#d9ae4d;color:#17130a;font-weight:bold}input{max-width:95%}.muted{color:#aab5c9}.player{padding:10px;border-bottom:1px solid #34415c;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style></head><body><header><h1>👑 FPL27</h1><div>Football President League 27 · 2026/27</div></header><main>
+<div class="card"><h2>Futbolun yönetimi senin elinde</h2><p class="muted">Kulüpleri ve futbol piyasasını yönet. Bu, ilk web test prototipidir.</p></div>
+<div class="card"><h2>Oyuncu ekle</h2><input id="name" placeholder="Oyuncu adı"><select id="club"><option>Galatasaray</option><option>Fenerbahçe</option><option>Beşiktaş</option><option>Trabzonspor</option></select><input id="rating" type="number" min="1" max="99" value="70" style="width:65px"><input id="value" type="number" min="0" step=".1" value="5" style="width:80px"><button onclick="add()">Oyuncuyu ekle</button></div>
+<div class="card"><h2>Oyuncular</h2><div id="list"></div></div>
+<p class="muted">Test sürümü: örnek veri içerir; gerçek kadrolar, otomatik transferler ve tam sezon simülasyonu henüz eklenmemiştir. Veriler bu tarayıcıda saklanır.</p>
+</main><script>
+let ps=JSON.parse(localStorage.getItem('fpl27players')||'[]');
+function draw(){document.getElementById('list').innerHTML=ps.map((p,i)=>`<div class="player"><span><b>${p.name}</b><br><small>${p.club} · €${p.value}M</small></span><span>Reyting ${p.rating} <button onclick="rate(${i},-1)">−</button><button onclick="rate(${i},1)">+</button></span></div>`).join('')||'<p class="muted">Henüz oyuncu eklenmedi.</p>'}
+function save(){localStorage.setItem('fpl27players',JSON.stringify(ps));draw()}
+function add(){let n=document.getElementById('name').value.trim();if(!n)return alert('Oyuncu adını yaz.');ps.push({name:n,club:document.getElementById('club').value,rating:Math.max(1,Math.min(99,+document.getElementById('rating').value||70)),value:Math.max(0,+document.getElementById('value').value||0)});document.getElementById('name').value='';save()}
+function rate(i,d){ps[i].rating=Math.max(1,Math.min(99,ps[i].rating+d));save()}draw();
+</script></body></html>
