@@ -18,3 +18,7 @@ GitHub Pages kaynağı `main` ve `/ (root)` olmalıdır.
 
 ## Veri notu
 Başlangıç kadroları prototip amaçlı otomatik oluşturulmuş demo kadrolardır. Gerçek 2026/27 tescilli kadrolar değildir. Yayın öncesi güncel federasyon/kulüp verileriyle değiştirilmelidir.
+
+
+## Gerçek veri başlangıç paketi (kısmi)
+`real_players_seed.json` dosyası, doğrulanabilen sınırlı sayıda futbolcuyu içerir. EA SPORTS FC 27 reytingleri ve Transfermarkt piyasa değerleri ayrı alanlardır. Bu paket tam kadro değildir; eksik oyuncuların gerçekmiş gibi sunulmaması için diğer demo kadrolar açıkça belirtilir.
