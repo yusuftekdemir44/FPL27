@@ -1,6 +1,20 @@
-# FPL27
-Football President League 27 – 2026/27 futbol yönetim simülasyonu.
+# Futbol Dünyası V2
 
-GitHub Pages için bu klasördeki dosyaları deponun ana dizinine yükleyin. `index.html` giriş sayfasıdır.
+Mobil uyumlu futbol yönetim simülasyonu. GitHub Pages için hazırlanmıştır.
 
-Bu ilk test prototipidir; gerçek kadrolar ve otomatik lig simülasyonu henüz bulunmaz.
+## Kurulum
+Depodaki dosyaların tamamını ana dizine (root) yükleyin: `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`.
+GitHub Pages kaynağı `main` ve `/ (root)` olmalıdır.
+
+## Özellikler
+- Süper Lig ve 1. Lig için 36 kulüplük oynanabilir başlangıç havuzu
+- Kulüp bütçesi ve teknik direktör düzenleme
+- Futbolcu reytingi ve piyasa değeri düzenleme
+- Kulüpler arası bonservisli transfer
+- 34 haftalık lig simülasyonu ve puan durumu
+- Sezon geçişi ve futbolcu gelişimi
+- Tarayıcıda otomatik kayıt, JSON yedek alma/yükleme
+- PWA manifest ve service worker
+
+## Veri notu
+Başlangıç kadroları prototip amaçlı otomatik oluşturulmuş demo kadrolardır. Gerçek 2026/27 tescilli kadrolar değildir. Yayın öncesi güncel federasyon/kulüp verileriyle değiştirilmelidir.
